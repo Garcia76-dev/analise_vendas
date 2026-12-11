@@ -229,4 +229,4 @@ def main(caminho: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "dados/base_supermercado.csv")
+    main(sys.argv[1] if len(sys.argv) > 1 else "dados/MODULO7_PROJETOFINAL_BASE_SUPERMERCADO.csv")

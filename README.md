@@ -4,26 +4,32 @@ Projeto final do Módulo 7: estatística descritiva, boxplot e outliers, e visua
 
 ## Base de dados
 
-`dados/base_supermercado.csv` tem 1.107 produtos, 7 categorias e 156 marcas. Os preços estão em **pesos chilenos (CLP$)**.
+`dados/MODULO7_PROJETOFINAL_BASE_SUPERMERCADO.csv` tem 1.107 produtos, 7 categorias e 156 marcas. Os preços estão em **pesos chilenos (CLP$)**.
 
 Tratamentos aplicados:
 - **2 linhas duplicadas** foram removidas, sobrando 1.105 produtos.
 - **292 produtos com `Preco_Normal = 0`** ficaram fora da análise de preço. Eles não têm preço normal cadastrado (o preço está em outras colunas) e, se entrassem no cálculo, distorceriam média, mediana e boxplot. A análise de **desconto** usa a base completa.
 
+## Arquivos
+
+- **`Profissao_Cientista_de_Dados_M13_Projeto.ipynb`**: o notebook do projeto com as 5 questões respondidas (código, gráficos e interpretação).
+- `analise.py`: a mesma análise em script, que gera todos os gráficos na pasta `graficos/`.
+- `graficos/`: imagens dos gráficos, mapa interativo (`.html`) e tabelas de apoio (`.csv`).
+
 ## Como executar
 
 ```bash
 pip install -r requirements.txt
-python analise.py
+jupyter notebook Profissao_Cientista_de_Dados_M13_Projeto.ipynb   # ou: python analise.py
 ```
-
-Os gráficos e tabelas são gerados na pasta `graficos/`.
 
 ## Resultados
 
 ### 1. Média e mediana por categoria (preço normal, 813 produtos)
 
-Mediana geral de `preco_normal`: **CLP$ 1.890**
+**Média x mediana dentro de cada categoria:** em **todas as 7 categorias a média está ACIMA da mediana**, e nenhuma tem a média abaixo. A diferença é maior em lacteos (+76%) e instantaneos-y-sopas (+71%) e quase nula em congelados (+2%) e comidas-preparadas (+6%).
+
+Como comparação extra, a mediana geral de `preco_normal` é **CLP$ 1.890**:
 
 | Categoria | Média | Mediana | Desvio padrão | Mediana vs. mediana geral |
 |---|---:|---:|---:|---|
@@ -38,7 +44,7 @@ Mediana geral de `preco_normal`: **CLP$ 1.890**
 - **Acima da mediana geral:** comidas-preparadas, congelados, belleza-y-cuidado-personal
 - **Abaixo da mediana geral:** lacteos, frutas, verduras, instantaneos-y-sopas
 
-Em **todas** as categorias a média é maior que a mediana. Ou seja, as distribuições de preço são assimétricas à direita: alguns produtos caros puxam a média para cima.
+Em todas as categorias, as distribuições de preço são assimétricas à direita: alguns produtos caros puxam a média para cima.
 
 ![Média e mediana](graficos/1_media_mediana_por_categoria.png)
 
