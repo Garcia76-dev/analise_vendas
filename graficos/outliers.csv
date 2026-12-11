@@ -1,11 +1,43 @@
-categoria,marca,preco_normal,desconto
-Informática,Acer,8370.2,24.6
-Informática,Dell,6154.45,3.8
-Informática,Acer,6947.14,4.7
-Informática,HP,6037.62,31.0
-Informática,Dell,10081.71,13.3
-Informática,HP,5732.01,6.3
-Informática,Dell,6827.86,35.2
-Informática,HP,5320.15,33.5
-Informática,Acer,5066.28,1.6
-Informática,Dell,5728.3,39.2
+title,marca,preco_normal,preco_desconto,preco_anterior,desconto,categoria
+"Pack 12 un, Leche extra proteína 1 L",Loncoleche,19788,0,0,0,lacteos
+"Pack 12 un, Leche chocolate receta original 1 L",Soprole,18228,0,0,0,lacteos
+"Pack 12 un, Leche semidescremada chocolate 1 L",Soprole,18228,0,0,0,lacteos
+"Pack 12 un, Leche semidescremada frutilla 1 L",Soprole,18228,0,0,0,lacteos
+"Pack 12 un, Leche sin lactosa chocolate 1 L",Loncoleche,17988,0,0,0,lacteos
+"Pack 12 un, Leche sin lactosa frutilla 1 L",Loncoleche,17988,0,0,0,lacteos
+"Pack 12 un, Leche saborizada light chocolate 1 L",Loncoleche,17988,0,0,0,lacteos
+"Pack 12 un, Leche saborizada frutilla 1 L",Colun,17388,0,0,0,lacteos
+"Pack 12 un, Leche saborizada vainilla 1 L",Colun,17388,0,0,0,lacteos
+"Pack 12 un, Leche saborizada manjar 1 L",Colun,17388,0,0,0,lacteos
+"Pack 12 un, Leche saborizada plátano 1 L",Loncoleche,17388,0,0,0,lacteos
+"Pack 12 un, Leche saborizada chocolate 1 L",Loncoleche,17388,0,0,0,lacteos
+"Pack 12 un, Leche chocolate 1 L",Colun,17268,0,0,0,lacteos
+"Pack 12 un, Leche chocolate sin tapa 1 L",Colun,17268,0,0,0,lacteos
+"Pack 12 un, Leche sin lactosa extra calcio 1 L",Loncoleche,16788,0,0,0,lacteos
+Leche en Polvo Nido Etapa 5+ Tarro 1600g,Nido,16190,0,0,0,lacteos
+"Pack 12 un, Leche descremada sin lactosa 1 L",Colun,14268,0,0,0,lacteos
+"Pack 12 un, Leche entera sin lactosa 1 L",Colun,14268,0,0,0,lacteos
+"Pack 12 un, Leche semidescremada sin lactosa 1 L",Colun,14268,0,0,0,lacteos
+"Pack 12 un, Leche semidescremada sin lactosa 1 L",Loncoleche,13908,0,0,0,lacteos
+"Pack 12 un, Leche natural sin lactosa 1 L",Loncoleche,13908,0,0,0,lacteos
+Leche en Polvo Nido Entera 1500g,Nido,12149,0,0,0,lacteos
+"Pack 12 un, Leche semidescremada sin tapa 1 L",Colun,11988,0,0,0,lacteos
+"Pack 12 un, Leche descremada sin tapa 1 L",Colun,11988,0,0,0,lacteos
+"Pack 12 un, Leche descremada sin lactosa 1 L",Loncoleche,11868,0,0,0,lacteos
+"Pack 12 un, Leche sin lactosa semidescremada 1 L",Cuisine & Co,11868,0,0,0,lacteos
+"Pack 12 un, Leche entera 100% natural 1 L",Soprole,11268,0,0,0,lacteos
+"Pack 12 un, Leche semidescremada 100% natural 1 L",Soprole,11268,0,0,0,lacteos
+"Pack 12 un, Leche descremada 100% natural 1 L",Soprole,11268,0,0,0,lacteos
+Leche en Polvo Nido Forticrece Sin lactosa 840g,Nido,10599,0,0,0,lacteos
+"Pack 12 un, Leche entera 1 L",Cuisine & Co,10188,0,0,0,lacteos
+"Pack 12 un, Leche semidescremada 1 L",Cuisine & Co,10188,0,0,0,lacteos
+"Pack 12 un, leche descremada 1 L c/u",Cuisine & Co,10188,0,0,0,lacteos
+Leche en polvo entera 1440 g,Colun,8969,0,0,0,lacteos
+Leche en Polvo Svelty Sin lactosa Descremada 800g,Svelty,8429,0,0,0,lacteos
+Leche en Polvo Svelty Colágeno Sin Lactosa 500g,Svelty,7999,0,0,0,lacteos
+Leche polvo sin lactosa 800 g,Loncoleche,7899,0,0,0,lacteos
+"Pack 6 un, Leche chocolate 1 L",Cuisine & Co,7674,0,0,0,lacteos
+Leche en polvo entera 900 g,Nido,7199,0,0,0,lacteos
+Leche polvo extra calcio descremada 800 g,Calo,6769,0,0,0,lacteos
+"Pack 6 un, Leche semidescremada sin lactosa 1 L",Surlat,6534,0,0,0,lacteos
+"Pack 6 un, Leche descremada sin lactosa 1 L",Surlat,6534,0,0,0,lacteos

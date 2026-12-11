@@ -1,39 +1,82 @@
-# Estatística descritiva – Base de vendas
+# Estatística descritiva – Base de supermercado
 
-Análise de uma base de vendas (categoria, marca, `preco_normal`, `desconto`) com Python:
+Projeto final do Módulo 7: estatística descritiva, boxplot e outliers, e visualizações (barras e mapa interativo) sobre uma base de produtos de supermercado.
 
-1. Média e mediana de `preco_normal` por categoria e as categorias **acima/abaixo da mediana geral**
-2. Desvio padrão por categoria e a **categoria com maior desvio**
-3. **Boxplot** de `preco_normal` dessa categoria, com a interpretação de média x mediana
-4. **Outliers** pela regra do boxplot (abaixo de Q1 − 1,5·IQR ou acima de Q3 + 1,5·IQR)
-5. **Gráfico de barras** com a média de desconto por categoria
-6. **Mapa interativo (treemap)** por categoria e marca, com a média de desconto
+## Base de dados
+
+`dados/base_supermercado.csv` tem 1.107 produtos, 7 categorias e 156 marcas. Os preços estão em **pesos chilenos (CLP$)**.
+
+Tratamentos aplicados:
+- **2 linhas duplicadas** foram removidas, sobrando 1.105 produtos.
+- **292 produtos com `Preco_Normal = 0`** ficaram fora da análise de preço. Eles não têm preço normal cadastrado (o preço está em outras colunas) e, se entrassem no cálculo, distorceriam média, mediana e boxplot. A análise de **desconto** usa a base completa.
 
 ## Como executar
 
 ```bash
 pip install -r requirements.txt
-python analise.py dados/vendas.csv   # aceita .csv ou .xlsx
+python analise.py
 ```
 
-Os resultados vão para `graficos/`:
+Os gráficos e tabelas são gerados na pasta `graficos/`.
 
-| Arquivo | Conteúdo |
-|---|---|
-| `1_media_mediana_por_categoria.png` | Média e mediana por categoria + linha da mediana geral |
-| `2_boxplot_maior_desvio.png` | Boxplot da categoria de maior desvio, com os outliers destacados |
-| `3_barras_desconto_por_categoria.png` | Média de desconto por categoria |
-| `4_mapa_desconto_categoria_marca.html` | Treemap interativo (abra no navegador) |
-| `4_mapa_desconto_categoria_marca.png` | Imagem estática do treemap |
-| `estatisticas_por_categoria.csv` | Tabela com média, mediana, desvio e classificação |
-| `outliers.csv` | Linhas identificadas como outliers |
+## Resultados
 
-Se as colunas da sua base tiverem outros nomes, ajuste as constantes `COL_*` no topo de `analise.py`.
+### 1. Média e mediana por categoria (preço normal, 813 produtos)
 
-## Como ler os resultados
+Mediana geral de `preco_normal`: **CLP$ 1.890**
 
-- **Acima/abaixo da mediana:** compara a mediana de cada categoria com a mediana geral de `preco_normal`.
-- **Média x mediana:** quando a média fica bem acima da mediana, poucos produtos caros puxam a média para cima (assimetria à direita). Nesse caso a mediana representa melhor o preço típico da categoria.
-- **Boxplot:** a caixa vai de Q1 a Q3 (50% centrais dos dados), a linha interna é a mediana e os pontos além dos "bigodes" são os outliers.
+| Categoria | Média | Mediana | Desvio padrão | Mediana vs. mediana geral |
+|---|---:|---:|---:|---|
+| comidas-preparadas | 3.955 | 3.740 | 1.322 | **Acima** |
+| lacteos | 3.029 | 1.720 | **4.199** | Abaixo |
+| congelados | 3.021 | 2.954 | 1.904 | **Acima** |
+| belleza-y-cuidado-personal | 2.920 | 2.179 | 2.163 | **Acima** |
+| frutas | 1.724 | 1.195 | 1.639 | Abaixo |
+| verduras | 1.457 | 1.250 | 972 | Abaixo |
+| instantaneos-y-sopas | 1.179 | 689 | 1.276 | Abaixo |
 
-`gerar_base_exemplo.py` cria uma base fictícia só para testar o código.
+- **Acima da mediana geral:** comidas-preparadas, congelados, belleza-y-cuidado-personal
+- **Abaixo da mediana geral:** lacteos, frutas, verduras, instantaneos-y-sopas
+
+Em **todas** as categorias a média é maior que a mediana. Ou seja, as distribuições de preço são assimétricas à direita: alguns produtos caros puxam a média para cima.
+
+![Média e mediana](graficos/1_media_mediana_por_categoria.png)
+
+### 2. Categoria com maior desvio padrão: `lacteos`
+
+Laticínios têm o maior desvio padrão (CLP$ 4.199, maior até que a própria média) e a maior distância entre média e mediana:
+
+- **Média CLP$ 3.029 x mediana CLP$ 1.720**: a média é 76% maior que a mediana.
+- Pela **média**, laticínios ficariam entre as categorias mais caras. Pela **mediana**, ficam **abaixo** da mediana geral.
+- A maioria dos laticínios é barata (iogurtes, leite de 1 L, queijos). O que puxa a média para cima é um pequeno grupo de produtos muito caros. Por isso a **mediana representa melhor o preço típico** da categoria.
+
+### 3. Boxplot e outliers
+
+![Boxplot](graficos/2_boxplot_maior_desvio.png)
+
+- Q1 = CLP$ 559 · Mediana = CLP$ 1.720 · Q3 = CLP$ 2.929 · IQR = CLP$ 2.370
+- Limite superior (Q3 + 1,5·IQR) = **CLP$ 6.484**. O limite inferior é negativo, então não há outliers por baixo.
+- **42 outliers**, todos acima do limite superior (de CLP$ 6.534 a CLP$ 19.788):
+  - 30 **packs com 12 unidades** de leite de 1 L (ex.: Loncoleche Extra Proteína, CLP$ 19.788)
+  - 9 **leites em pó** em embalagens grandes (ex.: Nido Etapa 5+ 1.600 g, CLP$ 16.190)
+  - 3 **packs com 6 unidades**
+
+A caixa é estreita e fica perto do zero, enquanto a cauda de pontos se estende até quase CLP$ 20.000. Os outliers **não são erros de cadastro**: são produtos vendidos em atacado ou em embalagem grande, cujo preço soma várias unidades. Eles explicam o desvio padrão alto e a média inflada da categoria. A lista completa está em `graficos/outliers.csv`.
+
+### 4. Média de desconto por categoria
+
+![Barras](graficos/3_barras_desconto_por_categoria.png)
+
+O desconto da base é um valor absoluto em CLP$ (`Preco_Anterior − Preco_Desconto`). A média considera todos os produtos da categoria, inclusive os sem desconto.
+
+- **congelados** tem o maior desconto médio (CLP$ 155) e a maior parte de produtos em promoção (26%).
+- Depois vem **belleza-y-cuidado-personal** (CLP$ 121, 18% em promoção).
+- **frutas, verduras e instantaneos-y-sopas** não têm nenhum produto com desconto.
+
+### 5. Mapa interativo: categoria × marca × desconto médio
+
+Treemap em que o tamanho de cada bloco é a quantidade de produtos e a cor é o desconto médio. Abra `graficos/4_mapa_desconto_categoria_marca.html` no navegador para passar o mouse e clicar em uma categoria para ampliá-la.
+
+![Mapa](graficos/4_mapa_desconto_categoria_marca.png)
+
+Os descontos estão concentrados em poucas marcas: **Magnum** (CLP$ 955), **Nido** (CLP$ 870), **Pantene** (CLP$ 685), **Savory** (CLP$ 456), **Dove** e **Bresler** (CLP$ 430). As grandes marcas de laticínios (Soprole, Colun, Loncoleche) praticamente não dão desconto.
