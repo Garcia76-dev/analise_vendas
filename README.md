@@ -48,7 +48,7 @@ Laticínios têm o maior desvio padrão (CLP$ 4.199, maior até que a própria m
 
 - **Média CLP$ 3.029 x mediana CLP$ 1.720**: a média é 76% maior que a mediana.
 - Pela **média**, laticínios ficariam entre as categorias mais caras. Pela **mediana**, ficam **abaixo** da mediana geral.
-- A maioria dos laticínios é barata (iogurtes, leite de 1 L, queijos). O que puxa a média para cima é um pequeno grupo de produtos muito caros. Por isso a **mediana representa melhor o preço típico** da categoria.
+- A maioria dos laticínios é barata (principalmente iogurtes e leite de 1 L). O que puxa a média para cima é um pequeno grupo de produtos muito caros. Por isso a **mediana representa melhor o preço típico** da categoria.
 
 ### 3. Boxplot e outliers
 
@@ -79,4 +79,4 @@ Treemap em que o tamanho de cada bloco é a quantidade de produtos e a cor é o 
 
 ![Mapa](graficos/4_mapa_desconto_categoria_marca.png)
 
-Os descontos estão concentrados em poucas marcas: **Magnum** (CLP$ 955), **Nido** (CLP$ 870), **Pantene** (CLP$ 685), **Savory** (CLP$ 456), **Dove** e **Bresler** (CLP$ 430). As grandes marcas de laticínios (Soprole, Colun, Loncoleche) praticamente não dão desconto.
+Os descontos estão concentrados em poucas marcas. As maiores médias são de **Magnum** (CLP$ 955), **Nido** (CLP$ 870), **Oral Fresh** (CLP$ 797), **Rexona Clinical** (CLP$ 795) e **Pantene** (CLP$ 685). Entre as marcas com muitos produtos, destacam-se **Savory** (CLP$ 456), **Dove** e **Bresler** (CLP$ 430). As grandes marcas de laticínios (Soprole, Colun, Loncoleche) praticamente não dão desconto.
