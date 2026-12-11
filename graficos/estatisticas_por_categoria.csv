@@ -1,0 +1,7 @@
+categoria,media,mediana,desvio_padrao,qtd,posicao_vs_mediana_geral,media_vs_mediana
+Informática,2837.81,2385.94,1647.62,89,Acima,Média > mediana (assimetria à direita)
+Eletrônicos,1659.0,1561.34,787.97,86,Acima,Média > mediana (assimetria à direita)
+Casa,340.71,305.28,167.7,96,Acima,Média > mediana (assimetria à direita)
+Esportes,273.2,255.95,131.6,121,Abaixo,Média > mediana (assimetria à direita)
+Moda,189.87,178.45,65.65,129,Abaixo,Média > mediana (assimetria à direita)
+Beleza,99.13,94.1,36.4,116,Abaixo,Média > mediana (assimetria à direita)
